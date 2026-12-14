@@ -20,7 +20,7 @@ To depend on it from another flake, pinned to a release tag:
 
 The suffix is a Git ref, not a version range. Keep the complete, published release tag to make builds reproducible; dropping =/v1.1.0= instead tracks the default branch.
 
-[[file:project/development.org][Development]] lists every output the flake exposes.
+[[file:project/development.org::*Flake outputs][Development]] lists every output the flake exposes.
 
 ** ASDF
 Put the repository somewhere ASDF looks — =~/common-lisp/=, a Quicklisp =local-projects/= directory, or a path on =CL_SOURCE_REGISTRY= — then load it:
