@@ -12,7 +12,7 @@
 
     # The org flake preset. Everything this file used to spell out by hand --
     # the `.asd` version extraction, `forAllSystems`, the treefmt eval wired to
-    # both `formatter` and `checks.formatting`, the mkdocs package plus its
+    # both `formatter` and `checks.formatting`, the orgsite docs package plus its
     # check, the run-tests.lisp gate, the `apps.test`/`apps.default` pair and
     # the devShell -- is the single `mkPackageFlake` call below, so none of it
     # can drift from the other nerima-lisp repositories.
@@ -22,7 +22,16 @@
     # branch, so an upstream push to main would change this build without
     # warning.
     cl-nix-forge = {
-      url = "github:nerima-lisp/cl-nix-forge/v0.5.0";
+      url = "github:nerima-lisp/cl-nix-forge/v0.8.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      # cl-nix-forge carries an orgsite input of its own. Following this
+      # flake's copy keeps one orgsite subtree in flake.lock instead of two.
+      inputs.orgsite.follows = "orgsite";
+    };
+
+    # Builds docs/. Pinned to a release tag like every other input.
+    orgsite = {
+      url = "github:nerima-lisp/orgsite/v0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -42,6 +51,7 @@
       self,
       nixpkgs,
       cl-nix-forge,
+      orgsite,
       cl-weave,
       treefmt-nix,
     }:
@@ -51,7 +61,7 @@
       # -- comes from this one list, so leaving aarch64-darwin out takes `nix
       # build` and `nix develop` off the development machine as well. That trade
       # was made on 2026-08-01 and reverted on 2026-08-02; aarch64-darwin carries
-      # no CI gate, which PACKAGE_STANDARD.md's "systems" section accepts
+      # no CI gate, which PACKAGE_STANDARD.org's "systems" section accepts
       # explicitly. aarch64-linux and x86_64-darwin are nobody's verification and
       # are not declared.
       systems = [
@@ -77,7 +87,7 @@
       # generates the report is the suite everything else runs. This does NOT
       # gate on a coverage percentage: the report exists to make the number
       # visible and trending, not to block merges on a threshold nobody has
-      # agreed to yet -- see docs/src/project/development.md's Coverage section for
+      # agreed to yet -- see docs/src/project/development.org's Coverage section for
       # why the raw expression percentage cannot reach 100.
       coverageReport =
         ctx:
@@ -158,14 +168,15 @@
       timeoutSeconds = 120;
       killAfterSeconds = 15;
 
-      # docs/mkdocs.yml + docs/src/, built with `--strict` so a broken link or
-      # a page missing from the nav is a build failure. `checks.docs` comes
+      # docs/orgsite.org + docs/src/, built with orgsite: a broken link or a
+      # page missing from the nav is a build failure. `checks.docs` comes
       # with it, and is the point: without that gate the docs are only ever
       # built by the publish workflow, which runs after a merge to main --
       # meaning such a break surfaces as a failed deploy rather than as a
-      # failed pull request. Material for MkDocs bundles all of its assets,
-      # so the build needs no network access inside the Nix sandbox.
+      # failed pull request. orgsite bundles its own theme, so the build needs
+      # no network access inside the Nix sandbox.
       docs.root = ./docs;
+      docs.orgsite = orgsite;
 
       # ONE treefmt evaluation drives `nix fmt` and the `checks.formatting`
       # gate, so the formatter and CI can never disagree about what
@@ -173,7 +184,7 @@
       # so this repository picks its own treefmt-nix version. Scope stays Nix
       # only: nixfmt (RFC-style) is a zero-footgun, low-diff formatter,
       # whereas a YAML formatter mangles the GitHub Actions `on:` key and
-      # Markdown reformatting would churn the whole docs tree for no
+      # Org reformatting would churn the whole docs tree for no
       # reviewable gain.
       treefmt.evalModule = treefmt-nix.lib.evalModule;
 

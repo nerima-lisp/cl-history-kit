@@ -1,0 +1,17 @@
+#+TITLE: cl-history-kit
+#+DESCRIPTION: Dependency-free command-history store, search, and recall navigation for Common Lisp — bounded storage, duplicate policies, smartcase search, and a prefix-filtered recall cursor that preserves the in-progress input.
+#+SITE_URL: https://nerima-lisp.github.io/cl-history-kit/
+#+REPO_URL: https://github.com/nerima-lisp/cl-history-kit
+
+- [[file:src/index.org][Home]]
+- [[file:src/getting-started.org][Getting Started]]
+- Guide
+  - [[file:src/guide/store.org][Entries and the Store]]
+  - [[file:src/guide/search.org][Search]]
+  - [[file:src/guide/navigation.org][Recall Navigation]]
+- Reference
+  - [[file:src/reference/api.org][API]]
+  - [[file:src/reference/conditions.org][Conditions]]
+- Project
+  - [[file:src/project/development.org][Development]]
+  - [[file:src/project/scope.org][Scope and Non-Goals]]

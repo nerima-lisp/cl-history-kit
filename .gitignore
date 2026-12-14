@@ -39,7 +39,7 @@ coverage.dat
 .\#*
 
 # --- Credentials (never commit) ---
-# Required by SUPPLY_CHAIN.md's "do not put secrets in the repository". This
+# Required by SUPPLY_CHAIN.org's "do not put secrets in the repository". This
 # is the second layer; the first is GitHub secret scanning push protection.
 .env
 .env.*
@@ -51,9 +51,6 @@ id_ed25519
 .cachix-token
 
 # --- Repository-specific entries below this line ---
-
-# MkDocs rendered site (docs/mkdocs.yml sets site_dir: ../site)
-/site/
 
 # Scratch output from local debugging sessions
 /tmp-debug/
